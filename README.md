@@ -1,12 +1,12 @@
-# <img src="docs/logo_bronze.svg" alt="VUPRS logo" width="24" height="24" /> VUPRS FPGA
+# <img src="docs/logo_bronze.svg" alt="BeamEdge logo" width="24" height="24" /> BeamEdge FPGA
 
-**Vehicle Underbody Positioning and Recognition System · FPGA**
+**Integrated Acoustic Beamforming & Recognition Platform · FPGA**
 
 <img src="https://img.shields.io/badge/Verilog-2001-00599C.svg?style=flat-square" alt="Verilog" /> <img src="https://img.shields.io/badge/Vivado-2022-064F8C.svg?style=flat-square" alt="Vivado 2022" /> <img src="https://img.shields.io/badge/platform-Artix--7%20XC7A100T-lightgrey.svg?style=flat-square" alt="Platform" />
 
 <b>English</b> &nbsp;|&nbsp; <a href="./docs/README_cn.md">简体中文</a>
 
-FPGA design of VUPRS. It implements 16-channel acoustic acquisition, pre-delay, time-domain broadband FIR beamforming and the DMA data path, and exchanges data with the RK3568 over PCIe 2.0 XDMA. Part of the [VUPRS](https://github.com/ShixuanLiu9527/vuprs) project.
+FPGA design of BeamEdge. It implements 16-channel acoustic acquisition, pre-delay, time-domain broadband FIR beamforming and the DMA data path, and exchanges data with the RK3568 over PCIe 2.0 XDMA. Part of the [BeamEdge](https://github.com/ShixuanLiu9527/beamedge) project.
 
 - **ADC acquisition** - AD7606 dual ADC with 16 analog inputs and AXI-Stream output.
 - **Hardware beamforming** - pre-delay unit and FIR filter bank for time-domain broadband beamforming.
@@ -31,7 +31,10 @@ FPGA design of VUPRS. It implements 16-channel acoustic acquisition, pre-delay, 
 
 ## Address Map
 
-The address map matches `configs/fpga_config.json` on the board-side server.
+The address map matches `configs/hardware/fpga_config.json` on the board-side server.
+
+> [!NOTE]
+> The Vivado block design references the IP cores in the `rtl/ip` submodule; initialize the submodule before opening the project.
 
 | Region | Base | Size |
 | :--- | :--- | :--- |
@@ -64,23 +67,26 @@ The address map matches `configs/fpga_config.json` on the board-side server.
 
 ## Source & Artifacts
 
-- The IP RTL lives in the `rtl/ip` submodule ([vuprs-fpga-ip-hdl](https://github.com/ShixuanLiu9527/vuprs-fpga-ip-hdl.git)); initialize it after cloning:
+- The IP RTL lives in the `rtl/ip` submodule ([beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl.git)); initialize it after cloning:
 
   ```bash
   git submodule update --init --recursive
   ```
 
-- Prebuilt artifacts are in `mcs/`: `vuprs_mcs.mcs` for SPI Flash programming and `vbd_wrapper.bit` for JTAG debug.
+- Prebuilt artifacts are in `mcs/`: `beamedge_mcs.mcs` for SPI Flash programming and `vbd_wrapper.bit` for JTAG debug.
 
 ## JTAG
 
 The FT2232 EEPROM configuration tool and its guide are in [`jtag/`](./jtag/README.md); configure the EEPROM before Vivado can identify the board over the TYPE-C JTAG port.
 
+> [!TIP]
+> Configure the FT2232 EEPROM once before the first JTAG session; afterwards Vivado can identify the board over the TYPE-C JTAG port.
+
 ## Repository Layout
 
 | Path | Content |
 | :--- | :--- |
-| `constrs/` | Pin and timing constraints (`pins.xdc`, `timing.xdc`, `vuprs_ddr3_pinout.ucf`) |
+| `constrs/` | Pin and timing constraints (`pins.xdc`, `timing.xdc`, `beamedge_ddr3_pinout.ucf`) |
 | `docs/` | Block Design PDF, IP manuals and diagrams |
 | `jtag/` | FT2232 EEPROM configuration tool for the JTAG interface |
 | `mcs/` | Prebuilt `bit` / `MCS` files |
