@@ -34,7 +34,7 @@ FPGA design of BeamEdge. It implements 16-channel acoustic acquisition, pre-dela
 The address map matches `configs/hardware/fpga_config.json` on the board-side server.
 
 > [!NOTE]
-> The Vivado block design references the IP cores in the `rtl/ip` submodule; initialize the submodule before opening the project.
+> The Vivado block design uses the IP cores from the separate [beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl) repository; add its IP directories (`vadc_1.0`, `vcbuffer_1.0`, `vpdelay_1.0`, `vfir_1.0`) to Vivado's IP repository path before opening the project.
 
 | Region | Base | Size |
 | :--- | :--- | :--- |
@@ -67,11 +67,7 @@ The address map matches `configs/hardware/fpga_config.json` on the board-side se
 
 ## Source & Artifacts
 
-- The IP RTL lives in the `rtl/ip` submodule ([beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl.git)); initialize it after cloning:
-
-  ```bash
-  git submodule update --init --recursive
-  ```
+- The IP RTL is maintained in the separate [beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl) repository. Clone it locally and add its `vadc_1.0`, `vcbuffer_1.0`, `vpdelay_1.0` and `vfir_1.0` directories to Vivado's IP repository path.
 
 - Prebuilt artifacts are in `mcs/`: `beamedge_mcs.mcs` for SPI Flash programming and `vbd_wrapper.bit` for JTAG debug.
 
@@ -90,7 +86,7 @@ The FT2232 EEPROM configuration tool and its guide are in [`jtag/`](./jtag/READM
 | `docs/` | Block Design PDF, IP manuals and diagrams |
 | `jtag/` | FT2232 EEPROM configuration tool for the JTAG interface |
 | `mcs/` | Prebuilt `bit` / `MCS` files |
-| `rtl/` | Vivado project and IP submodule |
+| `rtl/` | Vivado project source (IP cores are in [beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl)) |
 
 ---
 

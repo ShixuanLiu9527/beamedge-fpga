@@ -34,7 +34,7 @@ BeamEdge 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预
 地址分配与服务端 `configs/hardware/fpga_config.json` 保持一致.
 
 > [!NOTE]
-> Vivado 工程引用了 `rtl/ip` 子模块中的 IP 核, 打开工程前请先初始化子模块.
+> Vivado 工程使用独立仓库 [beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl) 中的 IP 核; 打开工程前请将该仓库下的 `vadc_1.0`, `vcbuffer_1.0`, `vpdelay_1.0`, `vfir_1.0` 目录加入 Vivado 的 IP 仓库路径.
 
 | 区域 | 基地址 | 大小 |
 | :--- | :--- | :--- |
@@ -67,11 +67,7 @@ BeamEdge 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预
 
 ## 源码与使用
 
-- IP 核 RTL 位于 `rtl/ip` 子模块 ([beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl.git)), 首次拉取后执行:
-
-  ```bash
-  git submodule update --init --recursive
-  ```
+- IP 核 RTL 位于独立仓库 [beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl); 克隆到本地后, 将其中的 `vadc_1.0`, `vcbuffer_1.0`, `vpdelay_1.0`, `vfir_1.0` 目录加入 Vivado 的 IP 仓库路径.
 
 - 预编译产物位于 `mcs/`: `beamedge_mcs.mcs` 用于 SPI Flash 烧录, `vbd_wrapper.bit` 用于 JTAG 调试.
 
@@ -90,7 +86,7 @@ BeamEdge 的 FPGA 工程与逻辑设计, 负责 16 通道声学数据采集, 预
 | `docs/` | Block Design PDF, IP 手册与设计框图 |
 | `jtag/` | JTAG 接口的 FT2232 EEPROM 配置工具 |
 | `mcs/` | 预编译 `bit` / `MCS` 文件 |
-| `rtl/` | Vivado 工程与 IP 子模块 |
+| `rtl/` | Vivado 工程源码 (IP 核位于 [beamedge-fpga-ip-hdl](https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl)) |
 
 ---
 

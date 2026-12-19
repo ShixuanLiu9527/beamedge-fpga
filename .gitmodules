@@ -1,3 +1,0 @@
-[submodule "rtl/ip"]
-	path = rtl/ip
-	url = https://github.com/ShixuanLiu9527/beamedge-fpga-ip-hdl.git
